@@ -31,15 +31,19 @@ export function HomeClient({ categories, newArrivals, bestSellers }: HomeClientP
 
   return (
     <div className="space-y-16 pb-20 sm:space-y-24">
-      {/* 1. Hero Banner */}
-      <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#F7F3EC] via-[#FAF8F5] to-[#EDE5D9] dark:from-[#161513] dark:via-[#111110] dark:to-[#1E1C19]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="space-y-6 lg:col-span-7">
-            <span className="inline-block rounded-full border border-neutral-900/20 bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-neutral-900 uppercase dark:border-neutral-100/20 dark:bg-neutral-900/70 dark:text-neutral-100">
-              {dict.hero.badge}
-            </span>
+      {/* 1. Hero Banner Luxe */}
+      <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#FBF6EE] via-[#F6EFE4] to-[#E8DAC8] dark:from-[#171512] dark:via-[#11100F] dark:to-[#221D18]">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#C5A47E]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#D6C5B3]/25 blur-3xl" />
 
-            <h1 className="font-serif-display text-4xl leading-[1.12] font-medium tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div className="animate-fade-up space-y-6 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A47E]/40 bg-white/85 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-neutral-900 uppercase shadow-xs backdrop-blur dark:bg-neutral-900/80 dark:text-neutral-100">
+              <span className="h-2 w-2 rounded-full bg-[#C5A47E]" />
+              {dict.hero.badge}
+            </div>
+
+            <h1 className="font-serif-display text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl lg:text-6xl">
               {dict.hero.title}
             </h1>
 
@@ -50,7 +54,7 @@ export function HomeClient({ categories, newArrivals, bestSellers }: HomeClientP
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/boutique"
-                className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-7 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+                className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-7 py-3.5 text-sm font-medium text-white shadow-md transition hover:-translate-y-0.5 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
               >
                 {dict.hero.ctaPrimary}
                 <ArrowRight className="h-4 w-4" />
@@ -59,11 +63,17 @@ export function HomeClient({ categories, newArrivals, bestSellers }: HomeClientP
                 href={whatsappHero}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-neutral-900/25 bg-white/80 px-6 py-3.5 text-sm font-medium text-neutral-900 transition hover:bg-white dark:border-neutral-100/25 dark:bg-neutral-900/70 dark:text-neutral-100"
+                className="inline-flex items-center gap-2 rounded-full border border-neutral-900/20 bg-white/85 px-6 py-3.5 text-sm font-medium text-neutral-900 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-neutral-100/20 dark:bg-neutral-900/75 dark:text-neutral-100"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 {dict.hero.ctaSecondary}
               </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-[var(--text-secondary)]">
+              <span>✨ 14,4 K+ abonnées @maisonfariha</span>
+              <span>🇹🇳 24 gouvernorats livrés</span>
+              <span>🤍 Paiement à la livraison</span>
             </div>
           </div>
 
@@ -109,6 +119,22 @@ export function HomeClient({ categories, newArrivals, bestSellers }: HomeClientP
           </div>
         </div>
       </section>
+
+      {/* Ruban défilant luxe */}
+      <div className="-mt-16 overflow-hidden border-b border-[var(--border-subtle)] bg-neutral-950 py-3 text-[#E8D8CC] sm:-mt-24 dark:bg-[#1C1917]">
+        <div className="animate-marquee gap-10 text-xs font-medium tracking-[0.25em] uppercase">
+          <span>✦ Maison Fariha par Fariha Ben Rejeb</span>
+          <span>✦ Burkini 3 Pièces à 59 DT</span>
+          <span>✦ Code promo : FARIHA10 (-10%)</span>
+          <span>✦ Livraison partout en Tunisie</span>
+          <span>✦ Paiement à la livraison</span>
+          <span>✦ Maison Fariha par Fariha Ben Rejeb</span>
+          <span>✦ Burkini 3 Pièces à 59 DT</span>
+          <span>✦ Code promo : FARIHA10 (-10%)</span>
+          <span>✦ Livraison partout en Tunisie</span>
+          <span>✦ Paiement à la livraison</span>
+        </div>
+      </div>
 
       {/* 2. Bandeau de réassurance */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

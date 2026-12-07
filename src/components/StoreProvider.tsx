@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
+import type { ProductDTO } from "@/lib/catalog-data";
 
 export interface CartItem {
   productId: string;
@@ -23,7 +24,7 @@ interface StoreContextValue {
   theme: "light" | "dark";
   toggleTheme: () => void;
   cart: CartItem[];
-  addToCart: (item: CartItem) => void;
+  addToCart: (item: CartItem, openDrawer?: boolean) => void;
   updateCartQuantity: (productId: string, size: string, color: string, quantity: number) => void;
   removeFromCart: (productId: string, size: string, color: string) => void;
   clearCart: () => void;
@@ -32,6 +33,11 @@ interface StoreContextValue {
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   isInWishlist: (productId: string) => boolean;
+  isCartDrawerOpen: boolean;
+  openCartDrawer: () => void;
+  closeCartDrawer: () => void;
+  quickViewProduct: ProductDTO | null;
+  setQuickViewProduct: (product: ProductDTO | null) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -47,6 +53,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductDTO | null>(null);
 
   useEffect(() => {
     try {
@@ -108,7 +116,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const setLocale = (loc: Locale) => setLocaleState(loc);
   const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
-  const addToCart = (incoming: CartItem) => {
+  const addToCart = (incoming: CartItem, openDrawer = true) => {
     setCart((prev) => {
       const idx = prev.findIndex(
         (i) =>
@@ -129,6 +137,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, incoming];
     });
+    if (openDrawer) {
+      setIsCartDrawerOpen(true);
+    }
   };
 
   const updateCartQuantity = (productId: string, size: string, color: string, quantity: number) => {
@@ -194,6 +205,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     wishlist,
     toggleWishlist,
     isInWishlist,
+    isCartDrawerOpen,
+    openCartDrawer: () => setIsCartDrawerOpen(true),
+    closeCartDrawer: () => setIsCartDrawerOpen(false),
+    quickViewProduct,
+    setQuickViewProduct,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

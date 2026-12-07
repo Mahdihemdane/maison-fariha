@@ -9,7 +9,7 @@ import type { ProductDTO } from "@/lib/catalog-data";
 import { formatTnd } from "@/lib/pricing";
 
 export function Header() {
-  const { locale, setLocale, dict, theme, toggleTheme, cartCount, wishlist } = useStore();
+  const { locale, setLocale, dict, theme, toggleTheme, cartCount, wishlist, openCartDrawer } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -128,17 +128,18 @@ export function Header() {
             )}
           </Link>
 
-          <Link
-            href="/panier"
+          <button
+            type="button"
+            onClick={openCartDrawer}
             aria-label={dict.nav.cart}
             className="relative inline-flex h-9 items-center gap-1.5 rounded-full bg-neutral-950 px-3 text-xs font-medium text-white transition hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">{dict.nav.cart}</span>
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D6C5B3] px-1 text-[10px] font-bold text-neutral-950">
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C5A47E] px-1 text-[10px] font-bold text-neutral-950">
               {cartCount}
             </span>
-          </Link>
+          </button>
         </div>
       </div>
 

@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { TrackingPixels } from "@/components/TrackingPixels";
+import { CartDrawer } from "@/components/CartDrawer";
+import { QuickViewModal } from "@/components/QuickViewModal";
 import { env } from "@/lib/env";
 
 const playfair = Playfair_Display({
@@ -60,6 +62,8 @@ export default function RootLayout({
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <CartDrawer />
+          <QuickViewModal />
           <WhatsAppFloatingButton />
         </StoreProvider>
         <TrackingPixels

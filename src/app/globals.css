@@ -3,23 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #faf8f5;
+  --bg-page: #fbf8f3;
   --bg-card: #ffffff;
-  --bg-muted: #f1ece4;
-  --text-primary: #141414;
-  --text-secondary: #5c564f;
-  --border-subtle: #e5dfd5;
+  --bg-muted: #f2eae0;
+  --text-primary: #121110;
+  --text-secondary: #5c544b;
+  --border-subtle: #e7ddd1;
   --accent-beige: #d6c5b3;
+  --accent-gold: #c5a47e;
+  --accent-rose: #e9d9cd;
 }
 
 .dark {
-  --bg-page: #111110;
-  --bg-card: #191816;
-  --bg-muted: #24221f;
-  --text-primary: #f5f1eb;
-  --text-secondary: #b8b0a6;
-  --border-subtle: #2d2a26;
+  --bg-page: #100f0e;
+  --bg-card: #181715;
+  --bg-muted: #24211d;
+  --text-primary: #f6f1ea;
+  --text-secondary: #b9afa4;
+  --border-subtle: #2e2a25;
   --accent-beige: #c9b39c;
+  --accent-gold: #d4b48c;
+  --accent-rose: #382e28;
 }
 
 body {
@@ -28,10 +32,47 @@ body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
-h1, h2, h3, .font-serif-display {
+h1,
+h2,
+h3,
+.font-serif-display {
   font-family: var(--font-serif), Georgia, serif;
 }
 
 [dir="rtl"] body {
   font-family: var(--font-arabic), var(--font-sans), sans-serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

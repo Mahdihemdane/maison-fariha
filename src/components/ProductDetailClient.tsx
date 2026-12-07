@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Heart, MessageCircle, ShoppingBag, Truck } from "lucide-react";
+import { Check, Heart, MessageCircle, Ruler, ShoppingBag, Truck, X } from "lucide-react";
 import type { ProductDTO } from "@/lib/catalog-data";
 import { buildWhatsAppLink, formatTnd } from "@/lib/pricing";
 import { useStore } from "./StoreProvider";
@@ -39,6 +39,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   );
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   const activeVariant =
     product.variants.find(
@@ -188,15 +189,25 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 {dict.product.size} : <span className="text-[var(--text-primary)]">{selectedSize}</span>
               </p>
-              <span
-                className={`text-xs font-medium ${
-                  stockAvailable > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
-                }`}
-              >
-                {stockAvailable > 0
-                  ? `${dict.product.inStock} (${stockAvailable})`
-                  : dict.product.outOfStock}
-              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-gold)] underline underline-offset-4"
+                >
+                  <Ruler className="h-3.5 w-3.5" />
+                  Guide des tailles
+                </button>
+                <span
+                  className={`text-xs font-medium ${
+                    stockAvailable > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
+                  }`}
+                >
+                  {stockAvailable > 0
+                    ? `${dict.product.inStock} (${stockAvailable})`
+                    : dict.product.outOfStock}
+                </span>
+              </div>
             </div>
             <div className="flex flex-wrap gap-2">
               {sizesForColor.map((variant) => (
@@ -312,6 +323,43 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
             ))}
           </div>
         </section>
+      )}
+      {/* Modale Guide des Tailles */}
+      {sizeGuideOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setSizeGuideOpen(false)}
+          />
+          <div className="relative z-10 w-full max-w-md rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="font-serif-display text-xl font-medium">Guide des tailles (Tunisie)</h3>
+              <button
+                type="button"
+                onClick={() => setSizeGuideOpen(false)}
+                className="rounded-full p-1 hover:bg-[var(--bg-muted)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)] uppercase">
+                <tr>
+                  <th className="py-2">Taille</th>
+                  <th className="py-2">Équivalent</th>
+                  <th className="py-2">Poitrine (cm)</th>
+                  <th className="py-2">Hanches (cm)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                <tr><td className="py-2 font-semibold">S</td><td>36</td><td>84 – 88</td><td>90 – 94</td></tr>
+                <tr><td className="py-2 font-semibold">M</td><td>38 – 40</td><td>89 – 94</td><td>95 – 100</td></tr>
+                <tr><td className="py-2 font-semibold">L</td><td>42</td><td>95 – 100</td><td>101 – 106</td></tr>
+                <tr><td className="py-2 font-semibold">XL</td><td>44 – 46</td><td>101 – 108</td><td>107 – 114</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       )}
     </div>
   );
