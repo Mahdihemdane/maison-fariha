@@ -13,6 +13,18 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const query = searchParams.get("q")?.trim() ?? undefined;
   const category = searchParams.get("category")?.trim() ?? undefined;
+  const includeInactive = searchParams.get("includeInactive") === "1" && isAuthorizedAdmin(req);
+
+  if (includeInactive) {
+    const rows = await prisma.product.findMany({
+      include: {
+        category: { select: { slug: true, nameFr: true, nameAr: true } },
+        variants: true,
+      },
+      orderBy: [{ createdAt: "desc" }],
+    });
+    return NextResponse.json({ products: rows.map(mapProductToDTO) });
+  }
 
   const products = await getProducts({
     query,

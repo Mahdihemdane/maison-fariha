@@ -95,3 +95,14 @@ export const adminShippingUpdateSchema = z.object({
   estimatedDays: z.string().min(1).max(30),
   isActive: z.boolean(),
 });
+
+export const adminCategorySchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().trim().min(2).max(80).regex(/^[a-z0-9-]+$/),
+  nameFr: z.string().trim().min(2).max(100),
+  nameAr: z.string().trim().min(2).max(100),
+  descriptionFr: z.string().trim().min(2).max(500),
+  image: z.string().trim().min(1),
+  sortOrder: z.number().int().min(0).default(0),
+  isFeatured: z.boolean().default(true),
+});

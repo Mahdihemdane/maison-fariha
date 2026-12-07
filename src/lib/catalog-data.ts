@@ -25,6 +25,7 @@ export interface ProductDTO {
   isNew: boolean;
   isBestSeller: boolean;
   isFeatured: boolean;
+  isActive?: boolean;
   variants: ProductVariantDTO[];
 }
 

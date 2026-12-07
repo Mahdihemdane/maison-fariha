@@ -28,6 +28,7 @@ export function mapProductToDTO(product: {
   isNew: boolean;
   isBestSeller: boolean;
   isFeatured: boolean;
+  isActive: boolean;
   category: { slug: string; nameFr: string; nameAr: string };
   variants: Array<{
     id: string;
@@ -56,6 +57,7 @@ export function mapProductToDTO(product: {
     isNew: product.isNew,
     isBestSeller: product.isBestSeller,
     isFeatured: product.isFeatured,
+    isActive: product.isActive,
     variants: product.variants,
   };
 }
