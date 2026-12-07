@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-muted: #f1ece4;
+  --text-primary: #141414;
+  --text-secondary: #5c564f;
+  --border-subtle: #e5dfd5;
+  --accent-beige: #d6c5b3;
+}
+
+.dark {
+  --bg-page: #111110;
+  --bg-card: #191816;
+  --bg-muted: #24221f;
+  --text-primary: #f5f1eb;
+  --text-secondary: #b8b0a6;
+  --border-subtle: #2d2a26;
+  --accent-beige: #c9b39c;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, .font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-sans), sans-serif;
+}

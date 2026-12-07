@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+  <rect width="600" height="760" fill="#EAE3D9"/>
+  <rect x="24" y="24" width="552" height="712" fill="none" stroke="rgba(20,20,20,0.12)" stroke-width="1.5"/>
+  <circle cx="300" cy="94" r="32" fill="none" stroke="#1C1917" stroke-width="1.4"/>
+  <text x="300" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="2" fill="#1C1917">MF</text>
+  <path d="M235 180 L272 162 L300 185 L328 162 L365 180 L392 275 L358 286 L350 230 L352 345 L248 345 L250 230 L242 286 L208 275 Z" fill="none" stroke="#1C1917" stroke-width="2.5"/>
+          <path d="M250 360 L238 565 L286 565 L300 420 L314 565 L362 565 L350 360 Z" fill="none" stroke="#1C1917" stroke-width="2.5"/>
+  <text x="300" y="642" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1C1917">Sets & Survêtements</text>
+  <text x="300" y="676" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" letter-spacing="3" fill="rgba(20,20,20,0.55)">CONFORT CHIC</text>
+  <text x="300" y="712" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" letter-spacing="4" fill="rgba(20,20,20,0.55)">MAISON FARIHA · TUNISIE</text>
+</svg>

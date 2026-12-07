@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+  <rect width="600" height="760" fill="#18181B"/>
+  <rect x="24" y="24" width="552" height="712" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <circle cx="300" cy="94" r="32" fill="none" stroke="#F5F1EB" stroke-width="1.4"/>
+  <text x="300" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="2" fill="#F5F1EB">MF</text>
+  <path d="M220 190 L265 160 L300 205 L335 160 L380 190 L410 295 L370 310 L360 245 L360 510 L240 510 L240 245 L230 310 L190 295 Z" fill="none" stroke="#F5F1EB" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M265 160 L300 265 L335 160" fill="none" stroke="#F5F1EB" stroke-width="2"/>
+  <text x="300" y="642" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#F5F1EB">Blazer Fariha</text>
+  <text x="300" y="676" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" letter-spacing="3" fill="rgba(255,255,255,0.65)">COUPE STRUCTURÉE</text>
+  <text x="300" y="712" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" letter-spacing="4" fill="rgba(255,255,255,0.65)">MAISON FARIHA · TUNISIE</text>
+</svg>
