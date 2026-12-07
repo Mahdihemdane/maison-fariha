@@ -82,7 +82,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[var(--border-subtle)] px-4 py-5 text-center text-xs text-[var(--text-secondary)]">
-        © {new Date().getFullYear()} Maison Fariha — {dict.footer.rights}
+        © {new Date().getFullYear()} Maison Fariha — {dict.footer.rights} · Développé par{" "}
+        <span className="font-semibold text-[var(--text-primary)]">Mahdi HEMDANE</span>
       </div>
     </footer>
   );
